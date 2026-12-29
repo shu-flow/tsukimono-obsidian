@@ -1,38 +1,71 @@
 # Tsukimono Obsidian
 
-A local-first desktop Obsidian workspace template built on vanilla Obsidian **Default Dark** with no external themes, 3 lightweight community plugins (`Dataview`, `Templater`, `Task Count`), 5 ordered OKLCH CSS snippets, DataviewJS views, and a zero-dependency **44-check** Node.js regression validator.
+A clean, **100% offline** desktop workspace template for Obsidian. Built on vanilla **Default Dark** with no third-party themes, just **3 lightweight community plugins** (`Dataview`, `Templater`, `Task Count`), 5 ordered CSS snippets, and a built-in 44-check validator.
 
-> **Platform Scope:** Calibrated for desktop **1920x1080 at 100% scale** (English Obsidian UI, built-in `Default Dark`). Mobile layouts and third-party themes are intentionally excluded.
+> **Desktop-first:** Designed for **1920x1080 at 100% scale** with Obsidian's English UI and built-in `Default Dark` theme. Mobile layouts and external themes are intentionally excluded.
 
-## Core Modules
+## Quick Start (No Terminal Needed)
 
-- **Home Bento (`00_Home.md`)**: Three flat callouts (`bento-header`, `bento-today`, `bento-wallet`) powered by `99_Meta/Views/home-{header,today,wallet}/view.js` — daily cockpit with a **28-day** SVG `Rhythm` chart, 4-sphere **14-day** resonance rings, inline multi-step tasks, and a unified `Wallet` card with quick-add, recurring bills, and a dynamic Cash Flow chart.
-- **4 Area Hubs (`01_Areas/`)**: `Tech`, `Career`, `Health`, and `Life` — single-column hubs with local WebP covers (`99_Meta/Covers/area-*.webp`), `area-header` and `area-tasks` views, and automatic Reading View switching.
-- **Multi-Step Tasks (`02_Tasks/`)**: Flat-YAML task notes (`type: task`, statuses `Active` / `Paused` / `Done` / `Archived`, priorities `P1`–`P3` mapped to `Max` / `High` / `Medium`, optional `due: YYYY-MM-DD`, `## Tasks`). Surfaced inline inside `Today` and created via the `+ Task` modal (`Alt+T`).
-- **Single-File Wallet (`03_Wallet/Wallet.md`)**: Personal finance ledger (`type: wallet`, `currency: USD` default — configurable via YAML for `USD` / `EUR` / `GBP` / `RUB` or any 3-letter ISO code, `opening_balance`, `## Recurring`, `## Ledger`) backed by shared `99_Meta/Views/wallet-core.js`, `home-wallet`, and `wallet-hub` views.
-- **Monthly Daily Notes (`04_Daily/`)**: Stored as `04_Daily/YYYY-MM/YYYY-MM-DD.md` (`Alt+D`), rendered with a non-editable `.lifeos-daily-nav` masthead (`## Tasks` and `## Notes`) and automatic **14-day carryover** of unfinished tasks in `startup-lifeos.md` (with a brief summary `Notice`).
-- **Review & Hygiene**: `98_Bases/Weekly_Review.md` (weekly review checklist) and `99_Meta/Audit_Attachments.md` (unused/orphan attachment audit, excluding `99_Meta/Attachments/Heavy/`).
+1. **Download the template**
+   Click **Code -> Download ZIP** (or grab the latest ZIP from **Releases**, or click **Use this template**) and extract the folder anywhere on your computer.
+2. **Open it in Obsidian**
+   Launch **Obsidian** (`1.15.1+`, tested on `1.16.2`), click **Open folder as vault**, and select the extracted folder.
+3. **Install the 3 required plugins**
+   Go to *Settings -> Community plugins*, turn off **Restricted Mode**, then install and enable:
+   - **Dataview** *(tested on `0.5.68`)*
+   - **Templater** *(tested on `2.27.0`)*
+   - **Task Count** *(tested on `1.0.9`)*
 
-## Progression (`step-1500`) & Priority Weights
+   All plugin settings are already pre-configured inside `.obsidian/plugins/`.
+4. **Check snippets & reload**
+   Open *Settings -> Appearance -> CSS snippets* and make sure all 5 snippets (`00` through `40`) are switched on. Press **`Ctrl+R`** (or restart Obsidian) and open **`00_Home.md`** in **Reading View**.
+5. **Recommended fonts (optional, takes 1 minute)**
+   Download `IBM Plex Sans Var` (Roman & Italic) and `IBM Plex Mono Var` (Roman & Italic) from [IBM/plex releases](https://github.com/IBM/plex/releases) (`complete/ttf/`) and install them on your system. Keep Obsidian's font fields empty (*Settings -> Appearance -> Font*) so the built-in typography snippet handles the font stack cleanly.
 
-Task completion feeds the 4-sphere `step-1500` progression curve (`Lv.100 = 1500`, `resonanceCap = 4` pts per 14 days):
+## What's Inside
+
+- **Home Dashboard (`00_Home.md`)**: Two-column daily cockpit — open tasks, a **28-day** `Rhythm` activity chart, and 4 life-area rings on the left; a personal `Wallet` with 1-row quick-add, recurring bills, and a **3m/6m** Cash Flow chart on the right.
+- **4 Life Areas (`01_Areas/`)**: `Tech`, `Career`, `Health`, and `Life` — each with a local WebP cover, summary header, and filtered task list in Reading View.
+- **Multi-Step Tasks (`02_Tasks/`)**: Larger tasks with sub-steps, priority (`Max` / `High` / `Medium`), and optional due dates. Create them anytime with `Alt+T` and track them right inside `Today`.
+- **Single-File Wallet (`03_Wallet/Wallet.md`)**: Personal finance tracker set to **USD (`$`)** out of the box. To switch to `EUR`, `GBP`, `RUB`, or any 3-letter ISO currency, change the single `currency:` line at the top of `03_Wallet/Wallet.md` — no code edits required.
+- **Monthly Daily Notes (`04_Daily/`)**: Press `Alt+D` to open today's note (`04_Daily/YYYY-MM/YYYY-MM-DD.md`). Unfinished tasks from the last **14 days** automatically carry over to today.
+- **Review & Cleanup**: `98_Bases/Weekly_Review.md` (simple weekly checklist) and `99_Meta/Audit_Attachments.md` (finds unused attachments while skipping `99_Meta/Attachments/Heavy/`).
+
+## Keyboard Shortcuts
+
+Pre-configured in `.obsidian/hotkeys.json`:
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Alt+D` | Open or create today's Daily Note |
+| `Alt+T` | Open the `+ Task` modal (daily task or multi-step task in `02_Tasks/`) |
+| `Alt+Left` | Navigate back |
+| `Alt+Right` | Navigate forward |
+
+## Scoring & Levels (`step-1500`)
+
+Completing tasks feeds the 28-day `Rhythm` chart and the 4 life-area rings (`Lv.100 = 1500`, 14-day resonance cap of `4` pts per area):
 
 | Priority | Daily Weight | Multi-Step Tier (`02_Tasks/`) |
 | :--- | :---: | :--- |
-| **P1** (first 3/day; extra `P1` = `0.65`) | `1.00` | `Max` |
+| **P1** *(first 3/day; extra P1 = `0.65`)* | `1.00` | `Max` |
 | **P2** | `0.65` | `High` |
 | **P3** | `0.30` | `Medium` |
 | **P4** | `0.15` | — |
 | **Unprioritized (daily, top-level)** | `0.15` | — |
 | **Unprioritized (subtask / `02_Tasks/` step)** | `0.00` | — |
 
-Completing a multi-step task in `02_Tasks/` (`Done` or `Archived` with a valid `completed` date and `>= 3` eligible steps) awards capped completion XP directly to its sphere total without skewing the 28-day `Rhythm` chart or 14-day resonance rings.
+Finishing a multi-step task in `02_Tasks/` (`Done` or `Archived` with a valid `completed` date and `>= 3` eligible steps) adds a capped completion bonus to its area total without skewing the 28-day `Rhythm` chart or 14-day rings.
 
-## Vault Structure
+---
+
+## Technical Details (For Developers & Contributors)
+
+### Vault Structure
 
 ```text
 .
-├── .obsidian/                # Pre-wired JSON configs, hotkeys, plugin data.json, 5 CSS snippets
+├── .obsidian/                # Pre-wired configs, hotkeys, plugin data.json, 5 CSS snippets
 ├── 00_Home.md                # Home Bento dashboard (Reading View)
 ├── 01_Areas/                 # 4 Area hubs: Tech, Career, Health, Life
 ├── 02_Tasks/                 # Multi-step task notes (clean via .gitkeep)
@@ -42,7 +75,7 @@ Completing a multi-step task in `02_Tasks/` (`Done` or `Archived` with a valid `
 ├── 98_Bases/                 # Weekly_Review.md checklist
 ├── 99_Meta/
 │   ├── Attachments/          # Vault attachments (clean via .gitkeep)
-│   ├── Audit_Attachments.md  # Attachment hygiene DataviewJS audit
+│   ├── Audit_Attachments.md  # Unused attachment DataviewJS audit
 │   ├── Covers/               # 4 local WebP area covers (<= 100 KB each)
 │   ├── Scripts/              # validate-lifeos.mjs (44-check Node.js validator)
 │   ├── Templates/            # startup-lifeos.md, tpl-daily.md, dispatcher-new-task.md
@@ -51,68 +84,31 @@ Completing a multi-step task in `02_Tasks/` (`Done` or `Archived` with a valid `
 └── README.md
 ```
 
-## CSS Architecture
+### CSS Snippets & Budgets
 
-All styling lives in 5 strictly ordered snippets in `.obsidian/appearance.json` on top of Obsidian `Default Dark`:
+All styling lives in 5 ordered snippets in `.obsidian/appearance.json` on top of Obsidian `Default Dark`:
 
 | Order | Snippet | Role | `!important` Budget |
 | :---: | :--- | :--- | :---: |
 | 1 | `00-wallpaper.css` | Embedded Tokyo Night Base64 WebP backdrop | `0` |
-| 2 | `10-lifeos-core.css` | OKLCH/APCA tokens for 4 spheres & priorities, modals, sidebar folder hiding | `0` |
-| 3 | `15-lifeos-typography.css` | `IBM Plex Sans Var` / `IBM Plex Mono Var` cascade and Reading View scale | `0` |
-| 4 | `20-bento-home.css` | 2D Bento Grid layout and dark-glass cockpit optics for `00_Home.md` | `<= 15` (`11` used) |
-| 5 | `40-lifeos-notes.css` | Area hubs, `Wallet`, `Daily` navigation, and internal note polish | `0` |
+| 2 | `10-lifeos-core.css` | OKLCH/APCA color tokens, modals, sidebar glass & folder hiding | `0` |
+| 3 | `15-lifeos-typography.css` | `IBM Plex Sans Var` / `IBM Plex Mono Var` font cascade | `0` |
+| 4 | `20-bento-home.css` | 2D Bento Grid and dark-glass optics for `00_Home.md` | `<= 15` (`11` used) |
+| 5 | `40-lifeos-notes.css` | Area hubs, `Wallet`, `Daily` navigation, and note polish | `0` |
 
-## Quick Start
+### Privacy & Offline Guarantee
 
-### Prerequisites
+The workspace is **100% local-first and offline** — zero outbound network calls, zero telemetry, zero external fonts/CDNs, and no third-party sync services.
 
-- **Obsidian 1.15.1+** (verified on **1.16.2**, English UI, built-in `Default Dark` theme)
-- **Node.js 18+** (for the regression validator)
-- **Local Variable Fonts**: Download `IBM Plex Sans Var` (Roman & Italic) and `IBM Plex Mono Var` (Roman & Italic) from [IBM/plex releases](https://github.com/IBM/plex/releases) (`complete/ttf/`) and install them system-wide. Leave all 3 font fields empty in *Settings -> Appearance -> Font* so `15-lifeos-typography.css` controls the font stack cleanly.
+### Regression Validator (Optional)
 
-### Setup Steps
+If you customize CSS, views, or schemas, run the zero-dependency **44-check** validator from the vault root (requires Node.js 18+):
 
-1. Clone this repository or click **Use this template** on GitHub, then run the validator from the vault root:
+```sh
+node 99_Meta/Scripts/validate-lifeos.mjs
+```
 
-   ```sh
-   node 99_Meta/Scripts/validate-lifeos.mjs
-   ```
-
-   Expected output: `LifeOS Validation: 44 passed, 0 failed.`
-
-2. Open the folder as a vault in **Obsidian**.
-3. Go to *Settings -> Community plugins*, turn off **Restricted Mode**, and install + enable the 3 required plugins (pre-configured via `.obsidian/plugins/*/data.json`; binaries are gitignored):
-   - **Dataview** (verified on `0.5.68`)
-   - **Templater** (verified on `2.27.0`)
-   - **Task Count** (verified on `1.0.9`)
-4. Verify that all 5 CSS snippets (`00` through `40`) are active under *Settings -> Appearance -> CSS snippets*.
-5. Reload Obsidian (`Ctrl+R`) and open `00_Home.md` in **Reading View**.
-
-## Keyboard Shortcuts
-
-Pre-wired in `.obsidian/hotkeys.json`:
-
-| Shortcut | Action |
-| :--- | :--- |
-| `Alt+D` | Open / create today's Daily Note (`04_Daily/YYYY-MM/YYYY-MM-DD.md`) |
-| `Alt+T` | Open the `+ Task` modal (daily task or multi-step note in `02_Tasks/`) |
-| `Alt+Left` | Navigate back |
-| `Alt+Right` | Navigate forward |
-
-## Validation
-
-`99_Meta/Scripts/validate-lifeos.mjs` runs **44 static and structural checks** with zero npm dependencies:
-
-- Active CSS snippet count, load order (`00 -> 10 -> 15 -> 20 -> 40`), `!important` budgets, and zero nested `backdrop-filter` rules
-- Binary WebP validation (`RIFF....WEBP` magic bytes and `<= 100 KB` budget) for all 4 area covers
-- JS syntax and safety invariants across all views, templates, and startup scripts
-- `step-1500` progression math, YAML schema contracts (`02_Tasks/`, `03_Wallet/`, `04_Daily/`), and zero Cyrillic across system files
-- Strict zero-network enforcement across all views and Wallet files (100% offline)
-
-## Privacy & Network
-
-The workspace is **100% local-first and offline** — zero outbound network calls, zero telemetry, zero external fonts/CDNs, and no third-party sync services. The validator enforces `0` `fetch()` calls, `0` `requestUrl()` calls, and `0` external URLs across Home and Wallet views.
+Expected output: `LifeOS Validation: 44 passed, 0 failed.` It checks CSS load order and `!important` budgets, 144Hz transition rules, WebP cover headers (`<= 100 KB`), JS syntax, `step-1500` math, YAML schemas, zero Cyrillic across system files, and strict zero-network enforcement across Home and Wallet views.
 
 ## License
 
