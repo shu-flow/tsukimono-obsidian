@@ -4,8 +4,7 @@
   const CURRENCY_META = {
     USD: { symbol: "$", prefix: true, sep: "," },
     EUR: { symbol: "€", prefix: true, sep: "," },
-    GBP: { symbol: "£", prefix: true, sep: "," },
-    RUB: { symbol: " ₽", prefix: false, sep: " " }
+    GBP: { symbol: "£", prefix: true, sep: "," }
   };
 
   const pad2 = (n) => String(n).padStart(2, "0");

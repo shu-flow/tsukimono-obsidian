@@ -29,7 +29,7 @@ A clean, **100% offline** desktop workspace template for Obsidian. Built on vani
 - **Home Dashboard (`00_Home.md`)**: Two-column daily cockpit — open tasks, a **28-day** `Rhythm` activity chart, and 4 life-area rings on the left; a personal `Wallet` with 1-row quick-add, recurring bills, and a **3m/6m** Cash Flow chart on the right.
 - **4 Life Areas (`01_Areas/`)**: `Tech`, `Career`, `Health`, and `Life` — each with a local WebP cover, summary header, and filtered task list in Reading View.
 - **Multi-Step Tasks (`02_Tasks/`)**: Larger tasks with sub-steps, priority (`Max` / `High` / `Medium`), and optional due dates. Create them anytime with `Alt+T` and track them right inside `Today`.
-- **Single-File Wallet (`03_Wallet/Wallet.md`)**: Personal finance tracker set to **USD (`$`)** out of the box. To switch to `EUR`, `GBP`, `RUB`, or any 3-letter ISO currency, change the single `currency:` line at the top of `03_Wallet/Wallet.md` — no code edits required.
+- **Single-File Wallet (`03_Wallet/Wallet.md`)**: Personal finance tracker set to **USD (`$`)** out of the box. To switch to `EUR`, `GBP`, or any 3-letter ISO currency, change the single `currency:` line at the top of `03_Wallet/Wallet.md` — no code edits required.
 - **Monthly Daily Notes (`04_Daily/`)**: Press `Alt+D` to open today's note (`04_Daily/YYYY-MM/YYYY-MM-DD.md`). Unfinished tasks from the last **14 days** automatically carry over to today.
 - **Review & Cleanup**: `98_Bases/Weekly_Review.md` (simple weekly checklist) and `99_Meta/Audit_Attachments.md` (finds unused attachments while skipping `99_Meta/Attachments/Heavy/`).
 
