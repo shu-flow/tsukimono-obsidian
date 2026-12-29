@@ -1,0 +1,12 @@
+{
+  "showRibbon": true,
+  "cssTheme": "",
+  "enabledCssSnippets": [
+    "00-wallpaper",
+    "10-lifeos-core",
+    "15-lifeos-typography",
+    "20-bento-home",
+    "40-lifeos-notes"
+  ],
+  "theme": "obsidian"
+}

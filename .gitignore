@@ -1,0 +1,55 @@
+# Personal vault content (keep folder structure via .gitkeep)
+02_Tasks/*
+!02_Tasks/.gitkeep
+04_Daily/*
+!04_Daily/.gitkeep
+06_Archive/*
+!06_Archive/.gitkeep
+99_Meta/Attachments/*
+!99_Meta/Attachments/.gitkeep
+
+# Obsidian: ephemeral configs, caches, and plugin binaries
+.obsidian/workspace.json
+.obsidian/workspaces.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/cache
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/manifest.json
+.obsidian*/plugins/*/data.json.bak
+.obsidian*/plugins/**/cache/
+.obsidian*/plugins/**/*.log
+
+# Trash and Syncthing
+.trash/
+.stfolder/
+.stversions/
+.stignore
+*.sync-conflict-*
+
+# Heavy attachments and binary media/archives
+99_Meta/Attachments/Heavy/*
+!99_Meta/Attachments/Heavy/
+!99_Meta/Attachments/Heavy/.gitkeep
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.iso
+
+# Temporary files and OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+ehthumbs.db
+~$*
+*.tmp
+*.bak
+*.swp
+*~
