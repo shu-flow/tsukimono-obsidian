@@ -4,6 +4,8 @@ A clean, **100% offline** desktop workspace template for Obsidian. Built on vani
 
 > **Desktop-first:** Designed for **1920x1080 at 100% scale** with Obsidian's English UI and built-in `Default Dark` theme. Mobile layouts and external themes are intentionally excluded.
 
+![Tsukimono Obsidian — Home Dashboard](./assets/home-dashboard.jpg)
+
 ## Quick Start (No Terminal Needed)
 
 1. **Download the template**
@@ -30,6 +32,16 @@ A clean, **100% offline** desktop workspace template for Obsidian. Built on vani
 - **Single-File Wallet (`03_Wallet/Wallet.md`)**: Personal finance tracker set to **USD (`$`)** out of the box. To switch to `EUR`, `GBP`, `RUB`, or any 3-letter ISO currency, change the single `currency:` line at the top of `03_Wallet/Wallet.md` — no code edits required.
 - **Monthly Daily Notes (`04_Daily/`)**: Press `Alt+D` to open today's note (`04_Daily/YYYY-MM/YYYY-MM-DD.md`). Unfinished tasks from the last **14 days** automatically carry over to today.
 - **Review & Cleanup**: `98_Bases/Weekly_Review.md` (simple weekly checklist) and `99_Meta/Audit_Attachments.md` (finds unused attachments while skipping `99_Meta/Attachments/Heavy/`).
+
+## More Screenshots
+
+**Wallet Hub (`03_Wallet/Wallet.md`)**
+
+![Tsukimono Obsidian — Wallet Hub](./assets/wallet-hub.jpg)
+
+**Area Hub (`01_Areas/Tech.md`)**
+
+![Tsukimono Obsidian — Area Hub](./assets/area-hub.jpg)
 
 ## Keyboard Shortcuts
 
@@ -66,6 +78,7 @@ Finishing a multi-step task in `02_Tasks/` (`Done` or `Archived` with a valid `c
 ```text
 .
 ├── .obsidian/                # Pre-wired configs, hotkeys, plugin data.json, 5 CSS snippets
+├── assets/                   # README preview screenshots
 ├── 00_Home.md                # Home Bento dashboard (Reading View)
 ├── 01_Areas/                 # 4 Area hubs: Tech, Career, Health, Life
 ├── 02_Tasks/                 # Multi-step task notes (clean via .gitkeep)

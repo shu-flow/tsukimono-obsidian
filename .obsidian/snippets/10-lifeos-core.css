@@ -294,6 +294,7 @@ body.theme-dark .status-bar {
 .nav-folder:has(> .nav-folder-title[data-path="06_Archive"]),
 .nav-folder:has(> .nav-folder-title[data-path="98_Bases"]),
 .nav-folder:has(> .nav-folder-title[data-path="99_Meta"]),
+.nav-folder:has(> .nav-folder-title[data-path="assets"]),
 .nav-file:has(> .nav-file-title[data-path="AGENTS.md"]) {
   display: none;
 }
